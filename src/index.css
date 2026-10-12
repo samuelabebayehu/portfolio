@@ -134,7 +134,7 @@ h1, h2 { font-family: "Newsreader", Georgia, serif; font-weight: 400; letter-spa
 
 /* Hero: full-bleed colour with the nav floating inside it */
 .hero { --ink: var(--hero-ink); --body: var(--hero-body); --quiet: var(--hero-quiet); --primary: var(--hero-accent); --primary-dim: #f8d8c0; --on-primary: #1c2a25; --border: var(--hero-border); --primary-soft: rgba(238, 242, 236, .08);
-  justify-content: center; background: radial-gradient(900px circle at 88% 6%, rgba(134, 191, 170, .38), transparent 60%), radial-gradient(760px circle at 0% 100%, rgba(232, 174, 136, .2), transparent 60%), var(--hero-bg); color: var(--hero-ink); }
+  background: radial-gradient(900px circle at 88% 6%, rgba(134, 191, 170, .38), transparent 60%), radial-gradient(760px circle at 0% 100%, rgba(232, 174, 136, .2), transparent 60%), var(--hero-bg); color: var(--hero-ink); }
 .panel.hero { background: radial-gradient(900px circle at 88% 6%, rgba(134, 191, 170, .38), transparent 60%), radial-gradient(760px circle at 0% 100%, rgba(232, 174, 136, .2), transparent 60%), var(--hero-bg); }
 .hero-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hero-rings { position: absolute; right: -14vw; top: 50%; width: min(78vw, 940px); transform: translateY(-50%); pointer-events: none; }
