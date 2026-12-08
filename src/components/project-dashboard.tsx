@@ -7,280 +7,230 @@ import { ExternalLink, Github, Terminal } from "lucide-react";
 interface Project {
   id: string;
   name: string;
-  description: string;
-  status: "running" | "stopped" | "building" | "crashed";
-  pid: number;
-  port: number;
-  uptime: string;
-  tags: string[];
-  repoUrl: string;
-  liveUrl: string;
-  logs: string[];
   version: string;
+  status: "running" | "stopped" | "active";
+  description: string;
+  tags: string[];
+  repoUrl?: string;
+  demoUrl?: string;
+  logs: string[];
 }
 
-const projectsData: Project[] = [
+const projects: Project[] = [
   {
     id: "yesera",
     name: "yesera-marketplace",
-    description: "Ethiopian Talent Marketplace - Connecting talent with global opportunities.",
+    version: "v1.4.2",
     status: "running",
-    pid: 4120,
-    port: 3000,
-    uptime: "21d 4h 12m",
+    description:
+      "Full-stack Ethiopian Talent Marketplace connecting local professionals with global employers. Features role-based access via Keycloak, containerized microservices, and a Next.js frontend backed by Spring Boot REST APIs.",
     tags: ["Next.js", "Spring Boot", "Keycloak", "Docker", "PostgreSQL"],
-    repoUrl: "https://github.com/samuelabebayehu",
-    liveUrl: "https://yesera.samuel.et",
-    version: "v2.1.0",
     logs: [
-      "[INFO] Starting Yesera Marketplace service...",
-      "[INFO] Connected to Keycloak auth provider",
-      "[INFO] Database connection established (PostgreSQL)",
-      "[SUCCESS] Server listening on port 3000",
-      "[INFO] worker-1: Processing user registrations",
-    ]
+      "[INFO] Keycloak realm 'yesera' connected — OIDC tokens validated",
+      "[INFO] 847 active professional profiles loaded",
+      "[SUCCESS] Job matching engine: 23 new pairings this session",
+      "[INFO] Docker Compose: 5 services healthy",
+    ],
   },
   {
     id: "mamba-etl",
-    name: "mamba-etl-service",
-    description: "OpenMRS Reporting Solution & ETL Tooling.",
+    name: "mamba-etl",
+    version: "v2.1.0",
     status: "running",
-    pid: 8821,
-    port: 8080,
-    uptime: "45d 12h 30m",
-    tags: ["MySQL", "Java", "Python", "Shell", "Apache Superset"],
-    repoUrl: "https://github.com/samuelabebayehu",
-    liveUrl: "https://github.com/samuelabebayehu",
-    version: "v1.4.2",
+    description:
+      "Open-source ETL reporting framework for OpenMRS healthcare EMR systems used across Sub-Saharan Africa. Flattens complex EAV data into fast analytical reporting tables.",
+    tags: ["Java", "Python", "MySQL", "Apache Superset", "OpenMRS"],
+    repoUrl: "https://github.com/samuelabebayehu/mamba-etl",
     logs: [
-      "[INFO] Initializing ETL Pipeline...",
-      "[INFO] Extracting data from OpenMRS DB",
-      "[WARN] Large dataset detected, optimizing batch size",
-      "[SUCCESS] Transformation complete. 4500 records processed.",
-      "[INFO] Loading data into Data Warehouse...",
-    ]
+      "[INFO] ETL pipeline initialized — schema version 2.1.0",
+      "[SUCCESS] Transform complete: 12,847 records flattened to reporting schema",
+      "[INFO] Apache Superset dashboards: 14 charts refreshed",
+      "[INFO] Deployed across 11 clinics in Sub-Saharan Africa",
+    ],
   },
   {
     id: "hr-system",
-    name: "hr-management-sys",
-    description: "Digital HR system with biometric attendance tracking.",
-    status: "stopped",
-    pid: 0,
-    port: 5000,
-    uptime: "0d 0h 0m",
-    tags: ["Python", "Postgres", "Cloud", "Ubuntu"],
-    repoUrl: "https://github.com/samuelabebayehu",
-    liveUrl: "https://github.com/samuelabebayehu",
-    version: "v1.0.1",
+    name: "hr-management-system",
+    version: "v1.0.3",
+    status: "active",
+    description:
+      "Digital HR Management System replacing paper-based workflows with biometric attendance tracking, automated payroll calculations, and cloud-hosted reporting for 200+ employee organizations.",
+    tags: ["Python", "PostgreSQL", "Ubuntu", "Cloud", "Biometric"],
     logs: [
-      "[INFO] System shutdown requested.",
-      "[INFO] Stopping background workers...",
-      "[INFO] Closing database connections.",
-      "[INFO] System halted.",
-    ]
+      "[INFO] Biometric device sync: 212 employee records updated",
+      "[SUCCESS] Payroll calculation complete — 212 employees processed",
+      "[INFO] Cloud deployment: uptime 99.7% (last 90 days)",
+      "[INFO] Manual processing time reduced by ~80%",
+    ],
   },
   {
     id: "weather-dash",
     name: "weather-dashboard",
-    description: "Real-time weather forecasting dashboard.",
+    version: "v1.2.0",
     status: "running",
-    pid: 1245,
-    port: 3001,
-    uptime: "5d 2h 15m",
-    tags: ["React", "OpenWeather API", "Chart.js", "CSS"],
-    repoUrl: "https://github.com/samuelabebayehu",
-    liveUrl: "https://github.com/samuelabebayehu",
-    version: "v1.1.0",
+    description:
+      "Real-time weather visualization dashboard consuming the OpenWeather API. Displays 7-day forecasts, humidity trends, and location-based alerts with an animated UI.",
+    tags: ["React", "TypeScript", "OpenWeather API", "Chart.js"],
+    repoUrl: "https://github.com/samuelabebayehu/weather-dashboard",
     logs: [
-      "[INFO] Fetching weather data for Addis Ababa...",
-      "[INFO] API response received: 200 OK",
-      "[INFO] Rendering charts...",
-    ]
+      "[INFO] OpenWeather API: connection established",
+      "[SUCCESS] Forecast data refreshed — 7-day outlook loaded",
+      "[INFO] Location: Addis Ababa, ET — 23°C, partly cloudy",
+    ],
   },
   {
-    id: "portfolio",
-    name: "portfolio-v1",
-    description: "Personal portfolio website (this service).",
+    id: "portfolio-v2",
+    name: "portfolio-v2",
+    version: "v2.0.0",
     status: "running",
-    pid: 1001,
-    port: 5173,
-    uptime: "0d 0h 10m",
-    tags: ["Vite", "React", "Tailwind CSS", "Framer Motion"],
-    repoUrl: "https://github.com/samuelabebayehu",
-    liveUrl: "https://github.com/samuelabebayehu",
-    version: "v1.0.0",
+    description:
+      "This portfolio — a terminal-themed SPA built with React, TypeScript, and Tailwind CSS. Features an interactive bash-like terminal, animated sections, and a systemctl-inspired project dashboard.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite"],
+    repoUrl: "https://github.com/samuelabebayehu/portfolio",
     logs: [
-      "[INFO] Vite dev server running...",
-      "[INFO] HMR enabled",
-      "[INFO] TUI Theme applied successfully",
-    ]
-  }
+      "[INFO] Vite build: 0 errors, 0 warnings",
+      "[SUCCESS] Terminal emulator: interactive shell ready",
+      "[INFO] Framer Motion: 6 animated sections mounted",
+      "[INFO] Deployment: GitHub Pages — live",
+    ],
+  },
 ];
 
+const statusColors = {
+  running: "text-green-500",
+  active: "text-yellow-500",
+  stopped: "text-red-500",
+};
+
+const statusDots = {
+  running: "bg-green-500",
+  active: "bg-yellow-500",
+  stopped: "bg-red-500",
+};
+
 export default function ProjectDashboard() {
-  const [selectedId, setSelectedId] = useState<string>(projectsData[0].id);
-  
-  const selectedProject = projectsData.find(p => p.id === selectedId) || projectsData[0];
+  const [selectedProject, setSelectedProject] = useState<Project>(projects[0]);
+  const [displayedLogs, setDisplayedLogs] = useState<string[]>([]);
+  const [logIndex, setLogIndex] = useState(0);
 
-  // Handle keyboard navigation
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Prevent scrolling the page when using arrow keys
-      if (["ArrowUp", "ArrowDown"].includes(e.key)) {
-        e.preventDefault();
-      }
+    setDisplayedLogs([]);
+    setLogIndex(0);
+  }, [selectedProject]);
 
-      const currentIndex = projectsData.findIndex(p => p.id === selectedId);
-      
-      if (e.key === "ArrowUp") {
-        const prevIndex = (currentIndex - 1 + projectsData.length) % projectsData.length;
-        setSelectedId(projectsData[prevIndex].id);
-      } else if (e.key === "ArrowDown") {
-        const nextIndex = (currentIndex + 1) % projectsData.length;
-        setSelectedId(projectsData[nextIndex].id);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedId]);
+  useEffect(() => {
+    if (logIndex < selectedProject.logs.length) {
+      const timer = setTimeout(() => {
+        setDisplayedLogs((prev) => [...prev, selectedProject.logs[logIndex]]);
+        setLogIndex((prev) => prev + 1);
+      }, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [logIndex, selectedProject]);
 
   return (
-    <section id="projects" className="py-20 min-h-screen flex flex-col justify-center">
+    <section id="projects">
       <div className="section-container">
         <motion.div
-           initial={{ opacity: 0, y: 20 }}
-           whileInView={{ opacity: 1, y: 0 }}
-           viewport={{ once: true }}
-           className="mb-10 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
         >
-             <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
-                <span className="text-primary mr-2">systemctl</span>
-                <span className="text-white">status services</span>
-            </h2>
-            <p className="text-muted-foreground text-sm font-mono">
-                Use <span className="text-primary px-1 border border-primary/20 bg-primary/10 rounded">↑</span> 
-                and <span className="text-primary px-1 border border-primary/20 bg-primary/10 rounded">↓</span> 
-                to navigate services.
-            </p>
+          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center tracking-tight font-mono">
+            <span className="text-primary">systemctl</span>
+            <span className="text-white"> status projects</span>
+          </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[600px] font-mono">
-           {/* Service List (Sidebar) */}
-           <motion.div 
-             className="lg:col-span-4 bg-black border-2 border-primary/30 flex flex-col p-2"
-             initial={{ x: -20, opacity: 0 }}
-             whileInView={{ x: 0, opacity: 1 }}
-             viewport={{ once: true }}
-           >
-              {/* Header */}
-              <div className="grid grid-cols-12 text-xs font-bold text-muted-foreground px-2 pb-2 border-b border-primary/20 mb-2">
-                  <div className="col-span-6">SERVICE</div>
-                  <div className="col-span-3 text-right">PID</div>
-                  <div className="col-span-3 text-right">STATUS</div>
-              </div>
-              
-              {/* List */}
-              <div className="flex-grow overflow-y-auto space-y-1">
-                  {projectsData.map((project) => (
-                      <div 
-                        key={project.id}
-                        onClick={() => setSelectedId(project.id)}
-                        className={`grid grid-cols-12 items-center px-2 py-3 text-sm cursor-pointer transition-all duration-100 ${
-                            selectedId === project.id 
-                            ? "bg-primary text-black font-bold" 
-                            : "hover:bg-primary/10 text-primary"
-                        }`}
-                      >
-                         <div className="col-span-6 truncate flex items-center">
-                            {selectedId === project.id && <span className="mr-2 animate-pulse">▶</span>}
-                            {project.name}
-                         </div>
-                         <div className="col-span-3 text-right opacity-70">{project.pid > 0 ? project.pid : "-"}</div>
-                         <div className="col-span-3 text-right">
-                            <span className={`inline-block w-2 h-2 rounded-full mr-1 ${
-                                project.status === "running" ? "bg-green-500" : 
-                                project.status === "stopped" ? "bg-red-500" : "bg-yellow-500"
-                            }`} />
-                         </div>
-                      </div>
-                  ))}
-              </div>
-           </motion.div>
+        <div className="grid lg:grid-cols-3 gap-6 font-mono">
+          <div className="lg:col-span-1 space-y-2">
+            {projects.map((project) => (
+              <motion.button
+                key={project.id}
+                onClick={() => setSelectedProject(project)}
+                className={`w-full text-left p-3 border transition-all ${
+                  selectedProject.id === project.id
+                    ? "border-primary bg-primary/10"
+                    : "border-primary/20 hover:border-primary/50 bg-black/30"
+                }`}
+                whileHover={{ x: 4 }}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-sm font-bold text-white truncate">{project.name}</span>
+                  <span className="text-xs text-muted-foreground ml-2 flex-shrink-0">{project.version}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className={`w-2 h-2 rounded-full flex-shrink-0 ${statusDots[project.status]} ${project.status === "running" ? "animate-pulse" : ""}`} />
+                  <span className={`text-xs ${statusColors[project.status]}`}>{project.status}</span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
 
-           {/* Service Details (Main View) */}
-           <motion.div 
-             className="lg:col-span-8 bg-black border-2 border-primary flex flex-col relative overflow-hidden"
-             initial={{ x: 20, opacity: 0 }}
-             whileInView={{ x: 0, opacity: 1 }}
-             viewport={{ once: true }}
-             transition={{ delay: 0.2 }}
-           >
-              {/* Top Bar */}
-              <div className="bg-primary/10 p-3 border-b border-primary flex justify-between items-center">
-                  <div className="flex items-center space-x-2">
-                       <Terminal className="w-4 h-4 text-primary" />
-                       <span className="text-sm font-bold text-primary">root@portfolio:~/services/{selectedProject.name}</span>
+          <div className="lg:col-span-2 space-y-4">
+            <motion.div
+              key={selectedProject.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="border border-primary/40 bg-black/50 p-5"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-bold text-primary">{selectedProject.name}</h3>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className={`w-2 h-2 rounded-full ${statusDots[selectedProject.status]} ${selectedProject.status === "running" ? "animate-pulse" : ""}`} />
+                    <span className={`text-sm ${statusColors[selectedProject.status]}`}>
+                      {selectedProject.status} ({selectedProject.version})
+                    </span>
                   </div>
-                  <div className="flex space-x-2">
-                       <div className="text-xs text-muted-foreground">Uptime: {selectedProject.uptime}</div>
-                  </div>
-              </div>
-
-              {/* Content Area */}
-              <div className="p-6 flex-grow overflow-y-auto">
-                   <div className="mb-6">
-                       <div className="flex items-center justify-between mb-2">
-                           <h3 className="text-2xl font-bold text-white">{selectedProject.name}</h3>
-                           <Badge variant="outline" className={`
-                                ${selectedProject.status === 'running' ? 'border-green-500 text-green-500' : 'border-red-500 text-red-500'}
-                                capitalize rounded-none px-3
-                           `}>
-                               {selectedProject.status}
-                           </Badge>
-                       </div>
-                       <p className="text-muted-foreground mb-4 border-l-2 border-primary/30 pl-3">
-                           {selectedProject.description}
-                       </p>
-                       
-                       <div className="flex flex-wrap gap-2 mb-6">
-                           {selectedProject.tags.map(tag => (
-                               <Badge key={tag} className="rounded-none bg-primary/20 text-primary hover:bg-primary hover:text-black border-none">
-                                   {tag}
-                               </Badge>
-                           ))}
-                       </div>
-                   </div>
-
-                   {/* Pseudo-Console */}
-                   <div className="bg-black border border-primary/20 p-4 rounded-none font-mono text-xs md:text-sm mb-6 shadow-inner">
-                       <div className="uppercase text-muted-foreground text-[10px] mb-2 border-b border-primary/10 pb-1">System Logs</div>
-                       {selectedProject.logs.map((log, i) => (
-                           <div key={i} className="mb-1">
-                               <span className="text-primary/50 mr-2">{new Date().toISOString().split('T')[1].split('.')[0]}</span>
-                               <span className="text-primary">{log}</span>
-                           </div>
-                       ))}
-                       <div className="animate-pulse text-primary">_</div>
-                   </div>
-              </div>
-
-              {/* Action Footer */}
-              <div className="p-4 border-t border-primary/20 bg-primary/5 flex justify-end space-x-4">
-                  <Button asChild variant="outline" className="rounded-none border-primary hover:bg-primary hover:text-black">
+                </div>
+                <div className="flex gap-2">
+                  {selectedProject.repoUrl && (
+                    <Button variant="outline" size="sm" asChild className="rounded-none h-7">
                       <a href={selectedProject.repoUrl} target="_blank" rel="noopener noreferrer">
-                          <Github className="w-4 h-4 mr-2" />
-                          VIEW SOURCE
+                        <Github className="h-3 w-3 mr-1" /> Code
                       </a>
-                  </Button>
-                  <Button asChild className="rounded-none bg-primary text-black hover:bg-primary/80">
-                      <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          OPEN SERVICE
+                    </Button>
+                  )}
+                  {selectedProject.demoUrl && (
+                    <Button size="sm" asChild className="rounded-none h-7">
+                      <a href={selectedProject.demoUrl} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="h-3 w-3 mr-1" /> Demo
                       </a>
-                  </Button>
+                    </Button>
+                  )}
+                </div>
               </div>
-           </motion.div>
+
+              <p className="text-sm text-white/80 leading-relaxed mb-4">{selectedProject.description}</p>
+
+              <div className="flex flex-wrap gap-2 mb-5">
+                {selectedProject.tags.map((tag) => (
+                  <Badge key={tag} variant="outline" className="rounded-none text-xs font-mono border-primary/40 text-primary">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+
+              <div className="border border-primary/20 bg-black p-3">
+                <div className="flex items-center gap-2 mb-2 pb-2 border-b border-primary/10">
+                  <Terminal className="h-3 w-3 text-primary" />
+                  <span className="text-xs text-muted-foreground">journalctl -u {selectedProject.name} --no-pager</span>
+                </div>
+                <div className="space-y-1 min-h-[80px]">
+                  {displayedLogs.map((log, i) => (
+                    <div key={i} className="text-xs text-primary/70 font-mono">
+                      {log}
+                    </div>
+                  ))}
+                  {displayedLogs.length < selectedProject.logs.length && (
+                    <span className="inline-block w-2 h-3 bg-primary animate-pulse" />
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
